@@ -1,0 +1,21 @@
+#include "binary_trees.h"
+
+/**
+ * tree_height - Measures the height of a binary tree for balance calculation
+ * @tree: Pointer to the root node of the tree to measure
+ *
+ * Return: Height of the tree, or 0 if tree is NULL
+ */
+size_t tree_height(const binary_tree_t *tree)
+{
+	size_t left_h, right_h;
+
+	if (tree == NULL)
+		return (0);
+
+	left_h = tree_height(tree->left);
+	right_h = tree_height(tree->right);
+
+	return (1 + (left_h > right_h ? left_h : right_h));
+}
+
